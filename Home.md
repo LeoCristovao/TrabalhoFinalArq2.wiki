@@ -1,0 +1,2 @@
+Welcome to the TrabalhoFinalArq2 wiki!
+Este trabalho tem um objetivo principal, a aceleração do Algoritmo de Mandelbrot usando instruções SIMD. Estas instruções são empregadas com o intuito de paralelizar as princinpais operações aritméticas, isto é, aquelas que estão dentro de laços de repetição. O segundo objetivo é comparar o desempenho do algoritmo projetado em diferentes arquiteturas.
