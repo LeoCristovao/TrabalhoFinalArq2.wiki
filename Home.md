@@ -122,8 +122,6 @@ Tendo em vista os resultados do testes, optamos pelo descarte de versões parale
 
 
 	for(i=0; i<50000000; i++)
-    __asm{
-
               /* exterior of Mandelbrot set = white */
 						
 		__asm{
@@ -172,8 +170,6 @@ Tendo em vista os resultados do testes, optamos pelo descarte de versões parale
 							
 			emms
 		}
-						 
-    }
 
 	end = clock();
 	time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
