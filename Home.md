@@ -1,16 +1,16 @@
-((*1.1 Acerca do Método Empregado nas Comparações*))
+**1.1 Acerca do Método Empregado nas Comparações**
 
 	Os testes abaixo foram feitos no processador AMD E-350 1.6 GHz. Como são comparações entre trechos de códigos, não os comparamos em diferentes arquiteturas, uma vez que as modificações que não apresentarem desempenho superior aos trechos de código da versão original serão descartadas e o objetivo é comparar trechos de códigos equivalentes entre si.
 
 
 
-1.2 Paralelização da Atribuição de Zeros
+**1.2 Paralelização da Atribuição de Zeros**
 
 	Tentamos paralelizar o trecho de código em que atribuía-se zeros aos três elementos do vetor de caracteres color, mas verificamos que o tempo gasto pela versão paralela era maior.
 	O método empregado foi criar um loop de 500.000.000 repetições, uma vez que o tempo consumido por uma atribuição é insignificante. Embora o tempo de execução de uma atribuição seja insignificante, ela é executada várias vezes, porém não sequencialmente, o que dificulta as medições e, por isso, foi criado um código exclusivo para ela.
 
 
-1.2.1 Primeira Versão Paralela
+**1.2.1 Primeira Versão Paralela**
 
 
 	double time_spent;
@@ -43,7 +43,7 @@ Tempo Consumido: 4.380000
 
 
 
-1.2.2 Segunda Versão Paralela
+**1.2.2 Segunda Versão Paralela**
 
 
 	double time_spent;
@@ -76,7 +76,7 @@ Tempo Consumido: 4.258000
 
 
 
-1.2.3 Versão Original
+**1.2.3 Versão Original**
 
 
 	double time_spent;
@@ -108,16 +108,14 @@ Tempo Consumido: 3.759000
 
 
 
-1.2.3 Conclusão
+**1.2.3 Conclusão**
 
 	Tendo em vista os resultados do testes, optamos pelo descarte de versões paralelas para zerar o código na versão final da paralelização do algoritmo de Mandelbrot.
 
 
 
 
-1.3 Paralelização das Operações de Multiplicação de Inteiros
-
-1.3.1 
+**1.3 Paralelização das Operações de Multiplicação de Inteiros**
 
 
 	int i;
