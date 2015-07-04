@@ -13,6 +13,7 @@
 **1.2.1 Primeira Versão Paralela**
 
 
+```c
 	double time_spent;
 	static unsigned char color[3], colorBuffer[5];
 	int i;
@@ -26,11 +27,10 @@
 		mov edx, offset color[0]
 		mov [edx], eax
 	}
-
 	end = clock();
 	time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
 	printf("\nTempo Consumido: %f\n", time_spent);
-
+```
 
 Saída para o primeiro teste:
 Tempo Consumido: 4.983000
@@ -45,7 +45,7 @@ Tempo Consumido: 4.380000
 
 **1.2.2 Segunda Versão Paralela**
 
-
+```c
 	double time_spent;
 	static unsigned char color[3], colorBuffer[5];
 	int i;
@@ -57,13 +57,12 @@ Tempo Consumido: 4.380000
     __asm{
 		mov dword ptr color[0], 0
 	}
-
 	end = clock();
 	time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
 	printf("\nTempo Consumido:%f\n", time_spent);
 	
 	getchar();
-
+```
 
 Saída para o primeiro teste:
 Tempo Consumido: 4.274000
@@ -78,7 +77,7 @@ Tempo Consumido: 4.258000
 
 **1.2.3 Versão Original**
 
-
+```c
 	double time_spent;
 	static unsigned char color[3];
 	int i;
@@ -95,7 +94,7 @@ Tempo Consumido: 4.258000
 	end = clock();
 	time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
 	printf("\nTempo Consumido:%f\n", time_spent);
-
+```
 
 Saída para o primeiro teste:
 Tempo Consumido: 3.775000
@@ -117,7 +116,7 @@ Tempo Consumido: 3.759000
 
 **1.3 Paralelização das Operações de Multiplicação de Inteiros**
 
-
+```c
 	int i;
 	clock_t begin=clock(), end;
 
@@ -183,3 +182,4 @@ Tempo Consumido: 3.759000
 	getchar();
 	return 0;
 }
+```
