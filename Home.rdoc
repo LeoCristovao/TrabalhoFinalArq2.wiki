@@ -4,11 +4,10 @@
 
 
 
-
 1.2 Paralelização da Atribuição de Zeros
 
-	Tentamos paralelizar o trecho de código em que atribuia-se zeros aos três elementos do vetor de caracteres color, mas verificamos que o tempo gasto pela versão paralela era maior.
-	O método empregado foi criar um loop de 500.000.000 repetições, uma vez que o tempo consumido por uma atribuição é insignificante. Embora o tempo de execução de uma atribuição seja insignificante, ela é executada várias vezes, porém não sequenciamente, o que dificulta as medições e, por isso, foi criado um código exclusivo para ela.
+	Tentamos paralelizar o trecho de código em que atribuía-se zeros aos três elementos do vetor de caracteres color, mas verificamos que o tempo gasto pela versão paralela era maior.
+	O método empregado foi criar um loop de 500.000.000 repetições, uma vez que o tempo consumido por uma atribuição é insignificante. Embora o tempo de execução de uma atribuição seja insignificante, ela é executada várias vezes, porém não sequencialmente, o que dificulta as medições e, por isso, foi criado um código exclusivo para ela.
 
 
 1.2.1 Primeira Versão Paralela
@@ -111,7 +110,7 @@ Tempo Consumido: 3.759000
 
 1.2.3 Conclusão
 
-	Tendo em vista os resultados do testes, optamos pelo descarte de versões paralelas para zerar o código na versao final da paralelização do algoritmo de Mandelbrot.
+	Tendo em vista os resultados do testes, optamos pelo descarte de versões paralelas para zerar o código na versão final da paralelização do algoritmo de Mandelbrot.
 
 
 
