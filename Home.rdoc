@@ -1,4 +1,4 @@
-1.1 Acerca do Método Empregado nas Comparações
+((*1.1 Acerca do Método Empregado nas Comparações*))
 
 	Os testes abaixo foram feitos no processador AMD E-350 1.6 GHz. Como são comparações entre trechos de códigos, não os comparamos em diferentes arquiteturas, uma vez que as modificações que não apresentarem desempenho superior aos trechos de código da versão original serão descartadas e o objetivo é comparar trechos de códigos equivalentes entre si.
 
