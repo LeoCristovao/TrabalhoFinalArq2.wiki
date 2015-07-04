@@ -116,7 +116,7 @@ Tempo Consumido: 3.759000
 
 **1.3 Paralelização das Operações de Multiplicação de Inteiros**
 
-```c
+```asm
 	int i;
 	clock_t begin=clock(), end;
 
