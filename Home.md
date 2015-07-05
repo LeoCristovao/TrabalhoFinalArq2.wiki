@@ -7,7 +7,7 @@
 
 **1.1 Acerca do Método Empregado nas Comparações**
 
-<sub>Os testes abaixo foram feitos no processador *AMD E-350 1.6 GHz*. Como são comparações entre trechos de códigos, não os comparamos em diferentes arquiteturas, uma vez que as modificações que não apresentarem desempenho superior aos trechos de código da versão original serão descartadas e o objetivo é comparar trechos de códigos equivalentes entre si.
+<sub>Os testes abaixo foram feitos no processador *AMD E-350 1.6 GHz*, a menos que seja especificado de outro modo. Como são comparações entre trechos de códigos, não comparamos todos os trechos em diferentes arquiteturas. Isso foi feito algumas vezes apenas para demonstrar que os códigos apresentam variações de desempenho em diferentes arquiteturas, mas não é o principal objetivo desta sessão.
 
 
 
