@@ -168,10 +168,29 @@ Saída para o terceiro teste:
 
 **1.3 Paralelização das Operações de Multiplicação de Inteiros**
 
+**1.3 Paralelização das Operações de Multiplicação de Inteiros**
+
+**1.3.1 Método de Testes**
+
+<sub>O método empregado nesta sessão é similar ao da anterior, porém usamos 50.000.000 de repetições.
+
+**1.3.1 Primeira Versão Paralela**
+
+<sub>Há uma consideração importante aqui, no conjunto de instruções *SIMD X86*, não há instruções paralelas de divisão ou de resto para inteiros, apenas para números de ponto flutuante. O que fizemos foi portar o código *Assembly* sequencialmente e paralelizar a multiplicação. Esta tentativa foi catastroficamente mal sucedida.
+
+
 ```asm
+	double time_spent;
+	static unsigned char color[3];
+	int Iteration=1, IterationAux;
+	const int IterationMax=256;
+
+	static unsigned char colorAux[]={63,0,127,0,255,0,0,0};
+	static unsigned char colorAux2[8];
+
+
 	int i;
 	clock_t begin=clock(), end;
-
 
 	for(i=0; i<50000000; i++)
               /* exterior of Mandelbrot set = white */
@@ -226,8 +245,71 @@ Saída para o terceiro teste:
 	end = clock();
 	time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
 	printf("\nTempo Consumido:%f\n", time_spent);
-	
-	getchar();
-	return 0;
-}
+
 ```
+Saída para o primeiro teste:
+
+<sub>Tempo Consumido: 4.492000
+
+Saída para o segundo teste:
+
+<sub>Tempo Consumido: 4.212000
+
+Saída para o terceiro teste:
+
+<sub>Tempo Consumido: 4.804000
+
+
+**1.3.2 Segunda Versão Paralela
+
+<sub>Outra consideração, neste código, a parte sequencial foi mantida em c e paralelizamos apenas a multiplicação, em contrapartida, ainda temos que usar a instrução *mov* três vezes para mover três bytes para *color*. O desempenho obtido foi melhor que o da versão anterior.
+
+
+'''asm
+
+	double time_spent;
+	static unsigned char color[3];
+	int Iteration=1, IterationAux;
+	const int IterationMax=256;
+
+	static unsigned char colorAux[]={63,0,127,0,255,0,0,0};
+	static unsigned char colorAux2[8];
+
+
+	int i;
+	clock_t begin=clock(), end;
+
+
+	for(i=0; i<50000000; i++)
+	{
+		IterationAux = Iteration-IterationMax;
+        color[0]=((Iteration-IterationMax) % 8);  /* Red */
+        color[1]=((Iteration-IterationMax) % 4);  /* Green */ 
+        color[2]=((Iteration-IterationMax) % 2);  /* Blue */
+			
+			
+		__asm{
+			movq mm2, qword ptr colorAux2[0]
+
+			PMULLW mm2, qword ptr colorAux[0] //(%8, %4, %2)*(63, 127, 255)
+								
+			movq qword ptr colorAux2[0], mm2
+								
+			mov al, colorAux2[0]
+			mov color[0], al
+								
+			mov al, colorAux2[2]
+			mov color[1], al
+								
+			mov al, colorAux2[4]
+			mov color[2], al
+								
+			movq qword ptr colorAux2[0], mm2
+								
+			emms
+		}
+	}
+	end = clock();
+	time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
+	printf("\nTempo Consumido:%f\n", time_spent);
+'''
