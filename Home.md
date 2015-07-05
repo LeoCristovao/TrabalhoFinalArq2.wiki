@@ -265,7 +265,7 @@ Saída para o terceiro teste:
 <sub>Outra consideração, neste código, a parte sequencial foi mantida em c e paralelizamos apenas a multiplicação, em contrapartida, ainda temos que usar a instrução *mov* três vezes para mover três bytes para *color*. O desempenho obtido foi melhor que o da versão anterior.
 
 
-'''asm
+```asm
 
 	double time_spent;
 	static unsigned char color[3];
@@ -312,4 +312,4 @@ Saída para o terceiro teste:
 	end = clock();
 	time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
 	printf("\nTempo Consumido:%f\n", time_spent);
-'''
+```
