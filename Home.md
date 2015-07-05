@@ -1,13 +1,19 @@
+**Bem Vindo à Nossa Wiki!**
+
+<sub>Este trabalho tem um objetivo principal, a aceleração do Algoritmo de Mandelbrot usando instruções *SIMD*. Estas instruções são empregadas com o intuito de paralelizar as principais operações aritméticas, isto é, aquelas que estão dentro de laços de repetição. O segundo objetivo é comparar o desempenho do algoritmo projetado em diferentes arquiteturas.
+
+
+
 **1.1 Acerca do Método Empregado nas Comparações**
 
-Os testes abaixo foram feitos no processador AMD E-350 1.6 GHz. Como são comparações entre trechos de códigos, não os comparamos em diferentes arquiteturas, uma vez que as modificações que não apresentarem desempenho superior aos trechos de código da versão original serão descartadas e o objetivo é comparar trechos de códigos equivalentes entre si.
+<sub>Os testes abaixo foram feitos no processador *AMD E-350 1.6 GHz*. Como são comparações entre trechos de códigos, não os comparamos em diferentes arquiteturas, uma vez que as modificações que não apresentarem desempenho superior aos trechos de código da versão original serão descartadas e o objetivo é comparar trechos de códigos equivalentes entre si.
 
 
 
 **1.2 Paralelização da Atribuição de Zeros**
 
-Tentamos paralelizar o trecho de código em que atribuía-se zeros aos três elementos do vetor de caracteres color, mas verificamos que o tempo gasto pela versão paralela era maior.
-O método empregado foi criar um loop de 500.000.000 repetições, uma vez que o tempo consumido por uma atribuição é insignificante. Embora o tempo de execução de uma atribuição seja insignificante, ela é executada várias vezes, porém não sequencialmente, o que dificulta as medições e, por isso, foi criado um código exclusivo para ela.
+<sub>Tentamos paralelizar o trecho de código em que atribuía-se zeros aos três elementos do vetor de caracteres color, mas verificamos que o tempo gasto pela versão paralela era maior.
+O método empregado foi criar um *loop* de 500.000.000 repetições, uma vez que o tempo consumido por uma atribuição é insignificante. Embora o tempo de execução de uma atribuição seja insignificante, ela é executada várias vezes, porém não sequencialmente, o que dificulta as medições e, por isso, foi criado um código exclusivo para ela.
 
 
 **1.2.1 Primeira Versão Paralela**
@@ -33,13 +39,16 @@ O método empregado foi criar um loop de 500.000.000 repetições, uma vez que o
 ```
 
 Saída para o primeiro teste:
-Tempo Consumido: 4.983000
+
+<sub>Tempo Consumido: 4.983000
 
 Saída para o segundo teste:
-Tempo Consumido: 4.305000
+
+<sub>Tempo Consumido: 4.305000
 
 Saída para o terceiro teste:
-Tempo Consumido: 4.380000
+
+<sub>Tempo Consumido: 4.380000
 
 
 
@@ -65,13 +74,16 @@ Tempo Consumido: 4.380000
 ```
 
 Saída para o primeiro teste:
-Tempo Consumido: 4.274000
+
+<sub>Tempo Consumido: 4.274000
 
 Saída para o segundo teste:
-Tempo Consumido: 4.305000
+
+<sub>Tempo Consumido: 4.305000
 
 Saída para o terceiro teste:
-Tempo Consumido: 4.258000
+
+<sub>Tempo Consumido: 4.258000
 
 
 
@@ -97,19 +109,22 @@ Tempo Consumido: 4.258000
 ```
 
 Saída para o primeiro teste:
-Tempo Consumido: 3.775000
+
+<sub>Tempo Consumido: 3.775000
 
 Saída para o segundo teste:
-Tempo Consumido: 3.868000
+
+<sub>Tempo Consumido: 3.868000
 
 Saída para o terceiro teste:
-Tempo Consumido: 3.759000
+
+<sub>Tempo Consumido: 3.759000
 
 
 
 **1.2.3 Conclusão**
 
-Tendo em vista os resultados do testes, optamos pelo descarte de versões paralelas para zerar o código na versão final da paralelização do algoritmo de Mandelbrot.
+<sub>Tendo em vista os resultados do testes, optamos pelo descarte de versões paralelas para zerar o código na versão final da paralelização do algoritmo de Mandelbrot.
 
 
 
