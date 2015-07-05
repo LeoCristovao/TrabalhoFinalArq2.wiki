@@ -260,7 +260,7 @@ Saída para o terceiro teste:
 <sub>Tempo Consumido: 4.804000
 
 
-**1.3.2 Segunda Versão Paralela
+**1.3.2 Segunda Versão Paralela**
 
 <sub>Outra consideração, neste código, a parte sequencial foi mantida em c e paralelizamos apenas a multiplicação, em contrapartida, ainda temos que usar a instrução *mov* três vezes para mover três bytes para *color*. O desempenho obtido foi melhor que o da versão anterior.
 
@@ -313,3 +313,63 @@ Saída para o terceiro teste:
 	time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
 	printf("\nTempo Consumido:%f\n", time_spent);
 ```
+
+```asm
+	double time_spent;
+	static unsigned char color[3];
+	int Iteration=1, IterationAux;
+	const int IterationMax=256;
+
+	static unsigned char colorAux[]={63,0,127,0,255,0,0,0};//auxiliar pra fazer mult de word com byte
+	static unsigned char colorAux2[8];
+
+
+	int i;
+	clock_t begin=clock(), end;
+
+	
+	
+	for(i=0; i<50000000; i++)
+	{
+	        colorAux2[0]=((IterationMax-Iteration) % 8);  /* Red */
+		colorAux2[1]=0;
+                colorAux2[2]=((IterationMax-Iteration) % 4);  /* Green */
+		colorAux2[3]=0;
+                colorAux2[4]=((IterationMax-Iteration) % 2);  /* Blue */
+		colorAux2[5]=0;
+		
+		__asm{
+		movq mm2, qword ptr colorAux2[0]
+							
+		PMULLW mm2, qword ptr colorAux[0] //(%8, %4, %2)*(63, 127, 255)
+							
+		movq qword ptr colorAux2[0], mm2
+								
+		//mov al, colorAux2[0]
+		//mov color[0], al
+								
+		//mov al, colorAux2[2]
+		//mov color[1], al
+								
+		//mov al, colorAux2[4]
+		//mov color[2], al
+								
+		emms
+		}
+	}
+	end = clock();
+	time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
+	printf("\nTempo Consumido:%f\n", time_spent);
+```
+
+Saída para o primeiro teste:
+
+<sub>Tempo Consumido: 1.144000
+
+Saída para o segundo teste:
+
+<sub>Tempo Consumido: 1.045000
+
+Saída para o terceiro teste:
+
+<sub>Tempo Consumido: 1.049000
