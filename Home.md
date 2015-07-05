@@ -331,11 +331,12 @@ Saída para o terceiro teste:
 	
 	for(i=0; i<50000000; i++)
 	{
-	        colorAux2[0]=((IterationMax-Iteration) % 8);  /* Red */
+		
+	    colorAux2[0]=((IterationMax-Iteration) % 8);  /* Red */
 		colorAux2[1]=0;
-                colorAux2[2]=((IterationMax-Iteration) % 4);  /* Green */
+        colorAux2[2]=((IterationMax-Iteration) % 4);  /* Green */
 		colorAux2[3]=0;
-                colorAux2[4]=((IterationMax-Iteration) % 2);  /* Blue */
+        colorAux2[4]=((IterationMax-Iteration) % 2);  /* Blue */
 		colorAux2[5]=0;
 		
 		__asm{
