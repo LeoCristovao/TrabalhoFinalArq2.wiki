@@ -161,8 +161,8 @@ Saída para o terceiro teste:
 
 **1.2.3 Conclusão**
 
-<sub>Tendo em vista os resultados do testes, optamos pelo descarte de versões paralelas no trecho do algoritmo de Mandelbrot responsável pela atribuição de zeros no vetor color[]. 
-Portanto essa implementação não será usada na versão final de paralelização visando aceleração de execução do código.
+<sub>Tendo em vista os resultados do testes, optamos pelo descarte de versões paralelas no trecho do algoritmo de Mandelbrot responsável pela atribuição de zeros no vetor color[]. Portanto essa implementação não será usada na versão final de paralelização visando aceleração de execução do código.
+
 
 
 **1.3 Paralelização das Operações de Multiplicação de Inteiros**
