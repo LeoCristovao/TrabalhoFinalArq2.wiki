@@ -51,7 +51,19 @@ Saída para o terceiro teste:
 
 <sub>Tempo Consumido: 4.380000
 
+Para o processador Intel Core i7-2670QM CPU @ 2.20GHz 2.20GHz
 
+Saída para o primeiro teste:
+
+<sub>Tempo Consumido: 1.246000
+
+Saída para o segundo teste:
+
+<sub>Tempo Consumido: 1.230000
+
+Saída para o terceiro teste:
+
+<sub>Tempo Consumido: 1.250000
 
 **1.2.2 Segunda Versão Paralela**
 
