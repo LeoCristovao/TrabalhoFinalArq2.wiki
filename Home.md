@@ -182,7 +182,7 @@ Saída para o terceiro teste:
 ```asm
 	double time_spent;
 	static unsigned char color[3];
-	int Iteration=1, IterationAux;
+	int Iteration=1;
 	const int IterationMax=256;
 
 	static unsigned char colorAux[]={63,0,127,0,255,0,0,0};
@@ -267,7 +267,7 @@ Saída para o terceiro teste:
 ```asm
 	double time_spent;
 	static unsigned char color[3];
-	int Iteration=1, IterationAux;
+	int Iteration=1;
 	const int IterationMax=256;
 
 	static unsigned char colorAux[]={63,0,127,0,255,0,0,0};//auxiliar pra fazer mult de word com byte
@@ -320,7 +320,7 @@ Saída para o terceiro teste:
 ```asm
 	double time_spent;
 	static unsigned char color[3];
-	int Iteration=1, IterationAux;
+	int Iteration=1;
 	const int IterationMax=256;
 
 	static unsigned char colorAux[]={63,0,127,0,255,0,0,0};//auxiliar pra fazer mult de word com byte
@@ -336,17 +336,14 @@ Saída para o terceiro teste:
 	{
 		
 	    colorAux2[0]=((IterationMax-Iteration) % 8);  /* Red */
-		colorAux2[1]=0;
         colorAux2[2]=((IterationMax-Iteration) % 4);  /* Green */
-		colorAux2[3]=0;
         colorAux2[4]=((IterationMax-Iteration) % 2);  /* Blue */
-		colorAux2[5]=0;
 		
 		__asm{
 		movq mm2, qword ptr colorAux2[0]
 		PMULLW mm2, qword ptr colorAux[0] //(%8, %4, %2)*(63, 127, 255)
 		movq qword ptr colorAux2[0], mm2
-           emms
+       emms
 		}
 	}
 	end = clock();
@@ -356,12 +353,47 @@ Saída para o terceiro teste:
 
 Saída para o primeiro teste:
 
-<sub>Tempo Consumido: 1.144000
+<sub>Tempo Consumido: 0.920000
 
 Saída para o segundo teste:
 
-<sub>Tempo Consumido: 1.045000
+<sub>Tempo Consumido: 0.951000
 
 Saída para o terceiro teste:
 
-<sub>Tempo Consumido: 1.049000
+<sub>Tempo Consumido: 1.060000
+
+**1.3.4 Versão Original***
+```asm
+	double time_spent;
+	static unsigned char color[3];
+	int Iteration=1;
+	const int IterationMax=256;
+
+	int i;
+	clock_t begin=clock(), end;
+
+	
+	
+	for(i=0; i<50000000; i++)
+	{
+		color[0]=((IterationMax-Iteration) % 8) *  63;  /* Red */
+		color[1]=((IterationMax-Iteration) % 4) * 127;  /* Green */ 
+		color[2]=((IterationMax-Iteration) % 2) * 255;  /* Blue */
+	}
+	end = clock();
+	time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
+	printf("\nTempo Consumido:%f\n", time_spent);
+```
+
+Saída para o primeiro teste:
+
+<sub>Tempo Consumido: 0.436000
+
+Saída para o segundo teste:
+
+<sub>Tempo Consumido: 0.452000
+
+Saída para o terceiro teste:
+
+<sub>Tempo Consumido: 0.546000
