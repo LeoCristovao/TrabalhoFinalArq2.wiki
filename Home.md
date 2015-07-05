@@ -82,8 +82,6 @@ Saída para o terceiro teste:
 	end = clock();
 	time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
 	printf("\nTempo Consumido:%f\n", time_spent);
-	
-	getchar();
 ```
 
 Saída para o primeiro teste:
@@ -98,6 +96,19 @@ Saída para o terceiro teste:
 
 <sub>Tempo Consumido: 4.258000
 
+Para o processador Intel Core i7-2670QM CPU @ 2.20GHz 2.20GHz
+
+Saída para o primeiro teste:
+
+<sub>Tempo Consumido: 1.322000
+
+Saída para o segundo teste:
+
+<sub>Tempo Consumido: 1.306000
+
+Saída para o terceiro teste:
+
+<sub>Tempo Consumido: 1.318000
 
 
 **1.2.3 Versão Original**
