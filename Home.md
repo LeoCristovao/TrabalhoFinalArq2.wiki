@@ -356,6 +356,21 @@ Saída para o terceiro teste:
 
 <sub>Tempo Consumido: 0.546000
 
+Para o processador Intel Core i7-2670QM CPU @ 2.20GHz 2.20GHz
+
+Saída para o primeiro teste:
+
+<sub>Tempo Consumido: 0.624000
+
+Saída para o segundo teste:
+
+<sub>Tempo Consumido: 0.612000
+
+Saída para o terceiro teste:
+
+<sub>Tempo Consumido: 0.608000
+
+
 **1.3.4 Conclusão**
 
 <sub>Mais uma vez a versão original é mais rápida que a versão paralela. Isso se deve ao fato de as instruções *SIMD* demandarem carregamento de dados da memória e depois armazenarem o resultado da multiplicação nela. Os pacotes de 64 bits carregados contém, na verdade, 3 bytes; as multiplicações são de 16 bits (não existe multiplicação paralela de bytes inteiros), e 8 bits de resultado são ignorados. Houvesse instruções de multiplicação paralela de bytes, quiçá teríamos melhor desempenho, pois carregaríamos menos dados da memória e armazenaríamos menos dados nela.
