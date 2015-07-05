@@ -321,6 +321,20 @@ Saída para o terceiro teste:
 
 <sub>Tempo Consumido: 1.060000
 
+Para o processador Intel Core i7-2670QM CPU @ 2.20GHz 2.20GHz
+
+Saída para o primeiro teste:
+
+<sub>Tempo Consumido: 0.624000
+
+Saída para o segundo teste:
+
+<sub>Tempo Consumido: 0.612000
+
+Saída para o terceiro teste:
+
+<sub>Tempo Consumido: 0.608000
+
 **1.3.3 Versão Original***
 ```asm
 	double time_spent;
@@ -355,20 +369,6 @@ Saída para o segundo teste:
 Saída para o terceiro teste:
 
 <sub>Tempo Consumido: 0.546000
-
-Para o processador Intel Core i7-2670QM CPU @ 2.20GHz 2.20GHz
-
-Saída para o primeiro teste:
-
-<sub>Tempo Consumido: 0.624000
-
-Saída para o segundo teste:
-
-<sub>Tempo Consumido: 0.612000
-
-Saída para o terceiro teste:
-
-<sub>Tempo Consumido: 0.608000
 
 
 **1.3.4 Conclusão**
