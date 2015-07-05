@@ -262,7 +262,12 @@ Saída para o terceiro teste:
 
 **1.3.2 Segunda Versão Paralela**
 
-<sub>Outra consideração, neste código, a parte sequencial foi mantida em c e paralelizamos apenas a multiplicação, em contrapartida, ainda temos que usar a instrução *mov* três vezes para mover três bytes para *color*. O desempenho obtido foi melhor que o da versão anterior.
+<sub>Outra consideração importante é que, neste código, a parte sequencial foi mantida em c e paralelizamos apenas a multiplicação, em contrapartida, ainda temos que usar a instrução *mov* três vezes para mover três bytes para *color*. O desempenho obtido foi melhor que o da versão anterior.
+
+
+**1.3.3 Terceira Versão Paralela**
+
+<sub>Aqui, mudamos o modo de escrita em arquivo que, nesta versão, independe de *color*. Escrevemos os *bytes* 0, 2 e 4 de *colorAux2* diretamente no arquivo, e fizemos os testes para esta versão.
 
 ```asm
 	double time_spent;
@@ -291,21 +296,9 @@ Saída para o terceiro teste:
 		
 		__asm{
 		movq mm2, qword ptr colorAux2[0]
-							
 		PMULLW mm2, qword ptr colorAux[0] //(%8, %4, %2)*(63, 127, 255)
-							
 		movq qword ptr colorAux2[0], mm2
-								
-		//mov al, colorAux2[0]
-		//mov color[0], al
-								
-		//mov al, colorAux2[2]
-		//mov color[1], al
-								
-		//mov al, colorAux2[4]
-		//mov color[2], al
-								
-		emms
+                emms
 		}
 	}
 	end = clock();
