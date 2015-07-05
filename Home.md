@@ -335,7 +335,7 @@ Saída para o terceiro teste:
 
 <sub>Tempo Consumido: 0.608000
 
-**1.3.3 Versão Original***
+**1.3.3 Versão Original**
 ```asm
 	double time_spent;
 	static unsigned char color[3];
@@ -369,6 +369,20 @@ Saída para o segundo teste:
 Saída para o terceiro teste:
 
 <sub>Tempo Consumido: 0.546000
+
+Para o processador Intel Core i7-2670QM CPU @ 2.20GHz 2.20GHz
+
+Saída para o primeiro teste:
+
+<sub>Tempo Consumido: 0.137000
+
+Saída para o segundo teste:
+
+<sub>Tempo Consumido: 0.142000
+
+Saída para o terceiro teste:
+
+<sub>Tempo Consumido: 0.139000
 
 
 **1.3.4 Conclusão**
