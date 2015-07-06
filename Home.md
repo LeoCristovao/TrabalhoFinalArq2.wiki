@@ -172,7 +172,7 @@ Figura 1.3
 
 **1.1.3 Conclusão**
 
-<sub>Tendo em vista os resultados do testes, optamos pelo descarte de versões paralelas no trecho do algoritmo de Mandelbrot responsável pela atribuição de zeros no vetor color[]. Portanto essa implementação não será usada na versão final de paralelização visando aceleração de execução do código.
+<sub>Tendo em vista os resultados do testes, optamos pelo descarte de versões paralelas no trecho do algoritmo de Mandelbrot responsável pela atribuição de zeros no vetor *color*. Portanto essa implementação não será usada na versão que paralelizará as operações em *Cx* e *Cy*.
 
 
 
@@ -542,7 +542,22 @@ Figura 2.4 -- Linhas 90 a 92, o modo de escrita separado tornou a execução mai
 
 <sub>Primeira Execução: 5,67485 minutos
 
-<sub>Segunda Execução: 5,3351999 minutos
+<sub>Segunda Execução: 5,335199 minutos
 
-<sub>Terceira Execução: 5,45987 minutos
+<sub>Terceira Execução: 5,75987 minutos
 
+<sub>**Resultados de teste para o processador** ***Intel i7-2670QM CPU @ 2.20GHz***:
+
+<sub>Primeira Execução: 1,507 minuto
+
+<sub>Segunda Execução: 1,503 minuto
+
+<sub>Terceira Execução: 1,499 minuto
+
+**2.6 Conclusões**
+
+<sub>O uso de instruções *SIMD* com muitos acessos a memória dificilmente tem desempenho superior a uma versão sequencial. Embora as operações aritméticas seja executadas simultaneamente, cada vez que os valores são carregados para os registradores, temos mais acesso à memoria.
+
+<sub>Tabela para a comparação de tempos de execução:
+
+https://docs.google.com/spreadsheets/d/1yl4uCUkPexR8Sjr3Z8Ajxg0mmyCa-oUm6Cl0mGjAM3Q/edit#gid=84483678
