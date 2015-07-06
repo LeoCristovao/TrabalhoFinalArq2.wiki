@@ -501,8 +501,6 @@ Figura 2.3 -- Linhas 106 a 119, note que os cálculos de *Cy* e *Cx* estão come
 
 <sub>Terceira Execução: 1,535
 
-<sub>Obs.: Para a versão AVX não pudemos fazer testes em diferentes arquiteturas.
-
 **2.3 Versão Paralela com MMX,** ***mandelbrotMMX.c***
 
 <sub>Como já comentado na sessão 1, não alcançamos melhor desempenho paralelizando as operações aritméticas mais internas, porém registramos nesta sessão o desempenho da primeira versão MMX criada. Na sessão 2.3, mostraremos o desempenho da segunda versão. O trecho de código modificado corresponde a parte interna do *for* da Figura 1.4 e está entre as linhas 86 e 140 do código fonte.
@@ -513,8 +511,36 @@ Figura 2.3 -- Linhas 106 a 119, note que os cálculos de *Cy* e *Cx* estão come
 
 <sub>Segunda Execução: 6,023644835 minutos
 
-<sub>Terceira Execução: 
+<sub>Terceira Execução: 6,35946463 minutos
 
 **2.4 Versão MMX melhorada,** ***mandelbrotMMXmelhorado.c***
 
-<sub>Versão melhorada do código apresentado em 2.3, menos trechos em *Assembly*. 
+<sub>Versão alternativa do código apresentado em 2.3 com menos trechos em *Assembly*. Embora a parte paralelizada ficou mais eficiente, os tempos de execução foram maiores, devido ao modo de escrita em arquivo ter sido fragmentado. Os ganhos temporais para a parte paralela foram verificados na sessão 1.
+
+```c
+fwrite(&colorAux2[0],1,1,fp);
+fwrite(&colorAux2[2],1,1,fp);
+fwrite(&colorAux2[4],1,1,fp);
+
+
+
+Figura 2.4 -- Linhas 90 a 92, o modo de escrita separado tornou a execução mais lenta
+```
+
+<sub>**Resultados de teste para o processador** ***AMD E-350 1.6 GHz***:
+
+<sub>Primeira Execução: 8,330141277 minutos
+
+<sub>Segunda Execução: 8,06644956 minutos
+
+<sub>Terceira Execução: 8,2132558 minutos
+
+**2.5 Versão Original,** ***mandelbrotOriginal.c***
+
+<sub>**Resultados de teste para o processador** ***AMD E-350 1.6 GHz***:
+
+<sub>Primeira Execução:  minutos
+
+<sub>Segunda Execução:  minutos
+
+<sub>Terceira Execução:  minutos
