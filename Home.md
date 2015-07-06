@@ -38,6 +38,7 @@ O método empregado foi criar um *loop* de 500.000.000 repetições, uma vez que
 	time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
 	printf("\nTempo Consumido: %f\n", time_spent);
 ```
+<sub>Figura 1.1
 
 Saída para o primeiro teste:
 
@@ -51,7 +52,7 @@ Saída para o terceiro teste:
 
 <sub>Tempo Consumido: 4.380000
 
-Para o processador Intel Core i7-2670QM CPU @ 2.20GHz 2.20GHz
+Para o processador Intel Core i7-2670QM CPU @ 2.20GHz
 
 Saída para o primeiro teste:
 
@@ -83,6 +84,7 @@ Saída para o terceiro teste:
 	time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
 	printf("\nTempo Consumido:%f\n", time_spent);
 ```
+<sub>Figura 1.2
 
 Saída para o primeiro teste:
 
@@ -96,7 +98,7 @@ Saída para o terceiro teste:
 
 <sub>Tempo Consumido: 4.258000
 
-Para o processador Intel Core i7-2670QM CPU @ 2.20GHz 2.20GHz
+Para o processador Intel Core i7-2670QM CPU @ 2.20GHz
 
 Saída para o primeiro teste:
 
@@ -131,6 +133,7 @@ Saída para o terceiro teste:
 	time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
 	printf("\nTempo Consumido:%f\n", time_spent);
 ```
+<sub>Figura 1.3
 
 Saída para o primeiro teste:
 
@@ -195,7 +198,7 @@ Saída para o terceiro teste:
 		__asm{
 			mov eax, 256 //IterationMax
 			sub eax, Iteration
-											 
+			inc eax							 
 			
 			xor dx, dx
 			push eax
@@ -244,6 +247,8 @@ Saída para o terceiro teste:
 	printf("\nTempo Consumido:%f\n", time_spent);
 
 ```
+<sub>Figura 1.4
+
 Saída para o primeiro teste:
 
 <sub>Tempo Consumido: 4.492000
@@ -307,6 +312,7 @@ Saída para o terceiro teste:
 	time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
 	printf("\nTempo Consumido:%f\n", time_spent);
 ```
+<sub>Figura 1.5
 
 Saída para o primeiro teste:
 
@@ -356,6 +362,7 @@ Saída para o terceiro teste:
 	time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
 	printf("\nTempo Consumido:%f\n", time_spent);
 ```
+<sub>Figura 1.6
 
 Saída para o primeiro teste:
 
@@ -388,4 +395,86 @@ Saída para o terceiro teste:
 
 <sub>Mais uma vez a versão original é mais rápida que a versão paralela. Isso se deve ao fato de as instruções *SIMD* demandarem carregamento de dados da memória e depois armazenarem o resultado da multiplicação nela. Os pacotes de 64 bits carregados contém, na verdade, 3 bytes; as multiplicações são de 16 bits (não existe multiplicação paralela de bytes inteiros), e 8 bits de resultado são ignorados. Houvesse instruções de multiplicação paralela de bytes, quiçá teríamos melhor desempenho, pois carregaríamos menos dados da memória e armazenaríamos menos dados nela.
 
-**2 Paralelização do Loop**
+
+
+**2 Resultados Finais**
+
+**2.1 Acerca do Método Empregado para os Testes**
+<sub>Nesta sessão, usamos a ferramenta *Windows PowerShell* que nos dá o tempo de execução de um programa. Isto elimina a necessidade de usar as funções de tempo da biblioteca *time.h*.
+
+**2.2 Versão Paralela com AVX**, ***MandelbrotAVX.c***
+
+<sub>Com o auxilio da biblioteca *immintrin.h*, criamos uma versão paralela usando *AVX*, na qual calculamos quatro valores consecutivos de *Cx* e *Cy* e armazenamos nos vetores *Cxx* e *Cy* que possuem 16384 posições. Após calcular todos os valores de *Cx* e *Cy*, o código entra no *loop* original, com a ressalva de que as operações de cálculo para as coordenadas foram removidas.
+
+```asm
+                for(iY=0;iY<iYmax/4;iY++)
+		{
+			 __m256d ymm0 = _mm256_mul_pd(ymm3, ymm2); //Cy = iY*PixelHeight
+			 ymm0 = _mm256_add_pd(ymm0, ymm1);         //Cy = iY*PixelHeight + CyMin
+			 __asm{
+					//pop esi
+					vmovupd [esi], ymm0 //Até aqui ok, os 4 primeiros valores de Cy estão em ymm0
+					//preciso incrementar o offset de Cy
+					add esi, 32
+				  }
+			 
+			 ymm3 = _mm256_add_pd(ymm3, ymm4);
+		}
+```
+<sub>Figura 2.1 -- Trecho do código *MandelbrotAVX.c* entre as linhas 70 e 82.
+
+
+```asm
+for(iX=0;iX<iXmax/4;iX++)
+		{
+			 ymm0 = _mm256_mul_pd(ymm3, ymm6); //Cx = iX*PixelWidth
+			 ymm0 = _mm256_add_pd(ymm0, ymm5); //Cx = iX*PixelWidth + CxMin
+			 __asm{
+					//pop esi
+					vmovupd [esi], ymm0 //Até aqui ok, os 4 primeiros valores de Cx estão em ymm7
+					//preciso incrementar o offset de Cx
+					add esi, 32
+				  }
+			 
+			 ymm3 = _mm256_add_pd(ymm3, ymm4);
+		}
+```
+<sub>Figura 2.2 -- Linhas 92 a 104
+
+
+
+```c
+for(iY=0;iY<iYmax;iY++)
+        {
+             //Cy=CyMin + iY*PixelHeight;
+			//cout << Cy[iY] << endl;
+             if (fabs(Cy[iY])< PixelHeight[0]/2) Cy[iY]=0.0; /* Main antenna */
+             for(iX=0;iX<iXmax;iX++)
+             {         
+                        //Cx[iX]=CxMin + iX*PixelWidth[0];
+                        /* initial value of orbit = critical point Z= 0 */
+                        Zx=0.0;
+                        Zy=0.0;
+                        Zx2=Zx*Zx;
+                        Zy2=Zy*Zy;
+                        /* */
+```
+<sub>Figura 2.3 -- Linhas 106 a 119, note que os cálculos de *Cy* e *Cx* estão comentados.
+
+
+
+<sub>**Resultados de teste para o processador Intel i7-2670QM CPU @ 2.20GHz:**
+
+<sub>Primeira Execução: 1.320400 segundo
+
+<sub>Segunda Execução: 1.318060 segundo
+
+<sub>Terceira Execução: 1.321030 segundo
+
+<sub>Obs.: Para a versão AVX não pudemos fazer testes em diferentes arquiteturas.
+
+**2.3 Versão Paralela com MMX,** ***mandelbrotMMX.c***
+
+<sub>Como já comentado na sessão 1, não alcançamos melhor desempenho paralelizando as operações aritméticas mais internas, porém registramos nesta sessão o desempenho da primeira versão MMX criada. Na sessão 2.3, mostraremos o desempenho da segunda versão. O trecho de código modificado corresponde a parte interna do *for* da Figura 1.4 e está entre as linhas 86 e 140 do código fonte.
+
+<sub>**Resultados de teste para o processador** ***AMD E-350 1.6 GHz***:
