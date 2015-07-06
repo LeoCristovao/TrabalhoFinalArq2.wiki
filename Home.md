@@ -11,7 +11,7 @@
 O método empregado foi criar um *loop* de 500.000.000 repetições, uma vez que o tempo consumido por uma atribuição é insignificante. Embora o tempo de execução de uma atribuição seja insignificante, ela é executada várias vezes, porém não sequencialmente, o que dificulta as medições e, por isso, foi criado um código exclusivo para ela.
 
 
-**1.1.1 Primeira Versão Paralela**
+**1.1 Primeira Versão Paralela**
 
 
 ```c
@@ -64,7 +64,7 @@ Figura 1.1
 
 <sub>Tempo Consumido: 1.250000
 
-**1.1.2 Segunda Versão Paralela**
+**1.2 Segunda Versão Paralela**
 
 ```c
 	double time_spent;
@@ -116,7 +116,7 @@ Figura 1.2
 <sub>Tempo Consumido: 1.318000
 
 
-**1.1.3 Versão Original**
+**1.3 Versão Original**
 
 ```c
 	double time_spent;
@@ -170,7 +170,7 @@ Figura 1.3
 <sub>Tempo Consumido: 1.109000
 
 
-**1.1.3 Conclusão**
+**1.4 Conclusão**
 
 <sub>Tendo em vista os resultados do testes, optamos pelo descarte de versões paralelas no trecho do algoritmo de Mandelbrot responsável pela atribuição de zeros no vetor *color*. Portanto essa implementação não será usada na versão que paralelizará as operações em *Cx* e *Cy*.
 
