@@ -398,7 +398,7 @@ Figura 1.6
 
 <sub>Tempo Consumido: 0.546000
 
-<sub>**Para o processador Intel Core i7-2670QM CPU @ 2.20GHz 2.20GHz**
+<sub>**Para o processador Intel Core i7-2670QM CPU @ 2.20GHz**
 
 <sub>Saída para o primeiro teste:
 
@@ -422,6 +422,7 @@ Figura 1.6
 **2 Resultados Finais**
 
 **2.1 Acerca do Método Empregado para os Testes**
+
 <sub>Nesta sessão, usamos a ferramenta *Windows PowerShell* que nos dá o tempo de execução de um programa. Isto elimina a necessidade de usar as funções de tempo da biblioteca *time.h*. Os tempos mostrados aqui estão em minutos e seus múltiplos em escala decimal, i.e., **1min30s seria mostrado como 1,5 minuto**.
 
 **2.2 Versão Paralela com AVX**, ***MandelbrotAVX.c***
@@ -541,6 +542,7 @@ Figura 2.4 -- Linhas 90 a 92, o modo de escrita separado tornou a execução mai
 
 <sub>Primeira Execução: 5,67485 minutos
 
-<sub>Segunda Execução:  minutos
+<sub>Segunda Execução: 5,3351999 minutos
 
-<sub>Terceira Execução:  minutos
+<sub>Terceira Execução: 5,45987 minutos
+
