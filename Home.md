@@ -445,7 +445,7 @@ Figura 1.6
 
 
 
-Figura 2.1 -- Trecho do código *MandelbrotAVX.c* entre as linhas 70 e 82.
+Figura 2.1 -- Trecho do código MandelbrotAVX.c entre as linhas 70 e 82.
 ```
 
 
@@ -539,7 +539,7 @@ Figura 2.4 -- Linhas 90 a 92, o modo de escrita separado tornou a execução mai
 
 <sub>**Resultados de teste para o processador** ***AMD E-350 1.6 GHz***:
 
-<sub>Primeira Execução:  minutos
+<sub>Primeira Execução: 5,67485 minutos
 
 <sub>Segunda Execução:  minutos
 
