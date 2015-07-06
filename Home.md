@@ -5,19 +5,13 @@
 
 **1 Paralelização de Trechos Internos**
 
-**1.1 Acerca do Método Empregado nas Comparações**
-
-<sub>Os testes abaixo foram feitos no processador *AMD E-350 1.6 GHz*, a menos que seja especificado de outro modo. Como são comparações entre trechos de códigos, não comparamos todos os trechos em diferentes arquiteturas. Isso foi feito algumas vezes apenas para demonstrar que os códigos apresentam variações de desempenho em diferentes arquiteturas, mas não é o principal objetivo desta sessão.
-
-
-
-**1.2 Paralelização da Atribuição de Zeros**
+**1.1 Paralelização da Atribuição de Zeros**
 
 <sub>Tentamos paralelizar o trecho de código em que atribuía-se zeros aos três elementos do vetor de caracteres color, mas verificamos que o tempo gasto pela versão paralela era maior.
 O método empregado foi criar um *loop* de 500.000.000 repetições, uma vez que o tempo consumido por uma atribuição é insignificante. Embora o tempo de execução de uma atribuição seja insignificante, ela é executada várias vezes, porém não sequencialmente, o que dificulta as medições e, por isso, foi criado um código exclusivo para ela.
 
 
-**1.2.1 Primeira Versão Paralela**
+**1.1.1 Primeira Versão Paralela**
 
 
 ```c
@@ -37,36 +31,40 @@ O método empregado foi criar um *loop* de 500.000.000 repetições, uma vez que
 	end = clock();
 	time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
 	printf("\nTempo Consumido: %f\n", time_spent);
-```
-<sub>Figura 1.1
 
-Saída para o primeiro teste:
+
+
+Figura 1.1
+```
+<sub>**Resultados de teste para o processador** ***AMD E-350 1.6 GHz***:
+
+<sub>Saída para o primeiro teste:
 
 <sub>Tempo Consumido: 4.983000
 
-Saída para o segundo teste:
+<sub>Saída para o segundo teste:
 
 <sub>Tempo Consumido: 4.305000
 
-Saída para o terceiro teste:
+<sub>Saída para o terceiro teste:
 
 <sub>Tempo Consumido: 4.380000
 
-Para o processador Intel Core i7-2670QM CPU @ 2.20GHz
+<sub>**Para o processador Intel Core i7-2670QM CPU @ 2.20GHz**
 
-Saída para o primeiro teste:
+<sub>Saída para o primeiro teste:
 
 <sub>Tempo Consumido: 1.246000
 
-Saída para o segundo teste:
+<sub>Saída para o segundo teste:
 
 <sub>Tempo Consumido: 1.230000
 
-Saída para o terceiro teste:
+<sub>Saída para o terceiro teste:
 
 <sub>Tempo Consumido: 1.250000
 
-**1.2.2 Segunda Versão Paralela**
+**1.1.2 Segunda Versão Paralela**
 
 ```c
 	double time_spent;
@@ -83,37 +81,42 @@ Saída para o terceiro teste:
 	end = clock();
 	time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
 	printf("\nTempo Consumido:%f\n", time_spent);
-```
-<sub>Figura 1.2
 
-Saída para o primeiro teste:
+
+
+Figura 1.2
+```
+
+<sub>**Resultados de teste para o processador** ***AMD E-350 1.6 GHz***:
+
+<sub>Saída para o primeiro teste:
 
 <sub>Tempo Consumido: 4.274000
 
-Saída para o segundo teste:
+<sub>Saída para o segundo teste:
 
 <sub>Tempo Consumido: 4.305000
 
-Saída para o terceiro teste:
+<sub>Saída para o terceiro teste:
 
 <sub>Tempo Consumido: 4.258000
 
-Para o processador Intel Core i7-2670QM CPU @ 2.20GHz
+<sub>**Para o processador Intel Core i7-2670QM CPU @ 2.20GHz**
 
-Saída para o primeiro teste:
+<sub>Saída para o primeiro teste:
 
 <sub>Tempo Consumido: 1.322000
 
-Saída para o segundo teste:
+<sub>Saída para o segundo teste:
 
 <sub>Tempo Consumido: 1.306000
 
-Saída para o terceiro teste:
+<sub>Saída para o terceiro teste:
 
 <sub>Tempo Consumido: 1.318000
 
 
-**1.2.3 Versão Original**
+**1.1.3 Versão Original**
 
 ```c
 	double time_spent;
@@ -132,49 +135,54 @@ Saída para o terceiro teste:
 	end = clock();
 	time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
 	printf("\nTempo Consumido:%f\n", time_spent);
-```
-<sub>Figura 1.3
 
-Saída para o primeiro teste:
+
+
+Figura 1.3
+```
+
+<sub>**Resultados de teste para o processador** ***AMD E-350 1.6 GHz***:
+
+<sub>Saída para o primeiro teste:
 
 <sub>Tempo Consumido: 3.775000
 
-Saída para o segundo teste:
+<sub>Saída para o segundo teste:
 
 <sub>Tempo Consumido: 3.868000
 
-Saída para o terceiro teste:
+<sub>Saída para o terceiro teste:
 
 <sub>Tempo Consumido: 3.759000
 
-Para o processador Intel Core i7-2670QM CPU @ 2.20GHz 2.20GHz
+<sub>**Para o processador Intel Core i7-2670QM CPU @ 2.20GHz**
 
-Saída para o primeiro teste:
+<sub>Saída para o primeiro teste:
 
 <sub>Tempo Consumido: 1.082000
 
-Saída para o segundo teste:
+<sub>Saída para o segundo teste:
 
 <sub>Tempo Consumido: 1.096000
 
-Saída para o terceiro teste:
+<sub>Saída para o terceiro teste:
 
 <sub>Tempo Consumido: 1.109000
 
 
-**1.2.3 Conclusão**
+**1.1.3 Conclusão**
 
 <sub>Tendo em vista os resultados do testes, optamos pelo descarte de versões paralelas no trecho do algoritmo de Mandelbrot responsável pela atribuição de zeros no vetor color[]. Portanto essa implementação não será usada na versão final de paralelização visando aceleração de execução do código.
 
 
 
-**1.3 Paralelização das Operações de Multiplicação de Inteiros**
+**1.2 Paralelização das Operações de Multiplicação de Inteiros**
 
-**1.3.1 Método de Testes**
+**1.2.1 Método de Testes**
 
 <sub>O método empregado nesta sessão é similar ao da anterior, porém usamos 50.000.000 de repetições.
 
-**1.3.1 Primeira Versão Paralela**
+**1.2.1 Primeira Versão Paralela**
 
 <sub>Há uma consideração importante aqui, no conjunto de instruções *SIMD X86*, não há instruções paralelas de divisão ou de resto para inteiros, apenas para números de ponto flutuante. O que fizemos foi portar o código *Assembly* sequencialmente e paralelizar a multiplicação. Esta tentativa foi catastroficamente mal sucedida.
 
@@ -246,36 +254,40 @@ Saída para o terceiro teste:
 	time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
 	printf("\nTempo Consumido:%f\n", time_spent);
 
-```
-<sub>Figura 1.4
 
-Saída para o primeiro teste:
+
+Figura 1.4
+```
+
+<sub>**Resultados de teste para o processador** ***AMD E-350 1.6 GHz***:
+
+<sub>Saída para o primeiro teste:
 
 <sub>Tempo Consumido: 4.492000
 
-Saída para o segundo teste:
+<sub>Saída para o segundo teste:
 
 <sub>Tempo Consumido: 4.212000
 
-Saída para o terceiro teste:
+<sub>Saída para o terceiro teste:
 
 <sub>Tempo Consumido: 4.804000
 
-Para o processador Intel Core i7-2670QM CPU @ 2.20GHz 2.20GHz
+<sub>**Para o processador Intel Core i7-2670QM CPU @ 2.20GHz**
 
-Saída para o primeiro teste:
+<sub>Saída para o primeiro teste:
 
 <sub>Tempo Consumido: 1.279000
 
-Saída para o segundo teste:
+<sub>Saída para o segundo teste:
 
 <sub>Tempo Consumido: 1.297000
 
-Saída para o terceiro teste:
+<sub>Saída para o terceiro teste:
 
 <sub>Tempo Consumido: 1.278000
 
-**1.3.2 Segunda Versão Paralela**
+**1.2.2 Segunda Versão Paralela**
 
 <sub>Outra consideração importante é que, neste código, a parte sequencial foi mantida em c e paralelizamos apenas a multiplicação. Mudamos o modo de escrita em arquivo que, nesta versão, independe de *color*. Escrevemos os *bytes* 0, 2 e 4 de *colorAux2* diretamente no arquivo, e fizemos os testes para esta versão.
 
@@ -311,36 +323,41 @@ Saída para o terceiro teste:
 	end = clock();
 	time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
 	printf("\nTempo Consumido:%f\n", time_spent);
-```
-<sub>Figura 1.5
 
-Saída para o primeiro teste:
+
+
+Figura 1.5
+```
+
+<sub>**Resultados de teste para o processador** ***AMD E-350 1.6 GHz***:
+
+<sub>Saída para o primeiro teste:
 
 <sub>Tempo Consumido: 0.920000
 
-Saída para o segundo teste:
+<sub>Saída para o segundo teste:
 
 <sub>Tempo Consumido: 0.951000
 
-Saída para o terceiro teste:
+<sub>Saída para o terceiro teste:
 
 <sub>Tempo Consumido: 1.060000
 
-Para o processador Intel Core i7-2670QM CPU @ 2.20GHz 2.20GHz
+<sub>**Para o processador Intel Core i7-2670QM CPU @ 2.20GHz**
 
-Saída para o primeiro teste:
+<sub>Saída para o primeiro teste:
 
 <sub>Tempo Consumido: 0.624000
 
-Saída para o segundo teste:
+<sub>Saída para o segundo teste:
 
 <sub>Tempo Consumido: 0.612000
 
-Saída para o terceiro teste:
+<sub>Saída para o terceiro teste:
 
 <sub>Tempo Consumido: 0.608000
 
-**1.3.3 Versão Original**
+**1.2.3 Versão Original**
 ```asm
 	double time_spent;
 	static unsigned char color[3];
@@ -361,37 +378,42 @@ Saída para o terceiro teste:
 	end = clock();
 	time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
 	printf("\nTempo Consumido:%f\n", time_spent);
-```
-<sub>Figura 1.6
 
-Saída para o primeiro teste:
+
+
+Figura 1.6
+```
+
+<sub>**Resultados de teste para o processador** ***AMD E-350 1.6 GHz***:
+
+<sub>Saída para o primeiro teste:
 
 <sub>Tempo Consumido: 0.436000
 
-Saída para o segundo teste:
+<sub>Saída para o segundo teste:
 
 <sub>Tempo Consumido: 0.452000
 
-Saída para o terceiro teste:
+<sub>Saída para o terceiro teste:
 
 <sub>Tempo Consumido: 0.546000
 
-Para o processador Intel Core i7-2670QM CPU @ 2.20GHz 2.20GHz
+<sub>**Para o processador Intel Core i7-2670QM CPU @ 2.20GHz 2.20GHz**
 
-Saída para o primeiro teste:
+<sub>Saída para o primeiro teste:
 
 <sub>Tempo Consumido: 0.137000
 
-Saída para o segundo teste:
+<sub>Saída para o segundo teste:
 
 <sub>Tempo Consumido: 0.142000
 
-Saída para o terceiro teste:
+<sub>Saída para o terceiro teste:
 
 <sub>Tempo Consumido: 0.139000
 
 
-**1.3.4 Conclusão**
+**1.2.4 Conclusão**
 
 <sub>Mais uma vez a versão original é mais rápida que a versão paralela. Isso se deve ao fato de as instruções *SIMD* demandarem carregamento de dados da memória e depois armazenarem o resultado da multiplicação nela. Os pacotes de 64 bits carregados contém, na verdade, 3 bytes; as multiplicações são de 16 bits (não existe multiplicação paralela de bytes inteiros), e 8 bits de resultado são ignorados. Houvesse instruções de multiplicação paralela de bytes, quiçá teríamos melhor desempenho, pois carregaríamos menos dados da memória e armazenaríamos menos dados nela.
 
@@ -400,7 +422,7 @@ Saída para o terceiro teste:
 **2 Resultados Finais**
 
 **2.1 Acerca do Método Empregado para os Testes**
-<sub>Nesta sessão, usamos a ferramenta *Windows PowerShell* que nos dá o tempo de execução de um programa. Isto elimina a necessidade de usar as funções de tempo da biblioteca *time.h*.
+<sub>Nesta sessão, usamos a ferramenta *Windows PowerShell* que nos dá o tempo de execução de um programa. Isto elimina a necessidade de usar as funções de tempo da biblioteca *time.h*. Os tempos mostrados aqui estão em minutos e seus múltiplos em escala decimal, i.e., **1min30s seria mostrado como 1,5 minuto**.
 
 **2.2 Versão Paralela com AVX**, ***MandelbrotAVX.c***
 
@@ -420,8 +442,11 @@ Saída para o terceiro teste:
 			 
 			 ymm3 = _mm256_add_pd(ymm3, ymm4);
 		}
+
+
+
+Figura 2.1 -- Trecho do código *MandelbrotAVX.c* entre as linhas 70 e 82.
 ```
-<sub>Figura 2.1 -- Trecho do código *MandelbrotAVX.c* entre as linhas 70 e 82.
 
 
 ```asm
@@ -438,9 +463,11 @@ for(iX=0;iX<iXmax/4;iX++)
 			 
 			 ymm3 = _mm256_add_pd(ymm3, ymm4);
 		}
-```
-<sub>Figura 2.2 -- Linhas 92 a 104
 
+
+
+Figura 2.2 -- Linhas 92 a 104
+```
 
 
 ```c
@@ -458,18 +485,21 @@ for(iY=0;iY<iYmax;iY++)
                         Zx2=Zx*Zx;
                         Zy2=Zy*Zy;
                         /* */
+
+
+
+Figura 2.3 -- Linhas 106 a 119, note que os cálculos de *Cy* e *Cx* estão comentados.
 ```
-<sub>Figura 2.3 -- Linhas 106 a 119, note que os cálculos de *Cy* e *Cx* estão comentados.
 
 
 
 <sub>**Resultados de teste para o processador Intel i7-2670QM CPU @ 2.20GHz:**
 
-<sub>Primeira Execução: 1.320400 segundo
+<sub>Primeira Execução: 1,534
 
-<sub>Segunda Execução: 1.318060 segundo
+<sub>Segunda Execução: 1,530
 
-<sub>Terceira Execução: 1.321030 segundo
+<sub>Terceira Execução: 1,535
 
 <sub>Obs.: Para a versão AVX não pudemos fazer testes em diferentes arquiteturas.
 
@@ -478,3 +508,13 @@ for(iY=0;iY<iYmax;iY++)
 <sub>Como já comentado na sessão 1, não alcançamos melhor desempenho paralelizando as operações aritméticas mais internas, porém registramos nesta sessão o desempenho da primeira versão MMX criada. Na sessão 2.3, mostraremos o desempenho da segunda versão. O trecho de código modificado corresponde a parte interna do *for* da Figura 1.4 e está entre as linhas 86 e 140 do código fonte.
 
 <sub>**Resultados de teste para o processador** ***AMD E-350 1.6 GHz***:
+
+<sub>Primeira Execução: 5,73807647 minutos
+
+<sub>Segunda Execução: 6,023644835 minutos
+
+<sub>Terceira Execução: 
+
+**2.4 Versão MMX melhorada,** ***mandelbrotMMXmelhorado.c***
+
+<sub>Versão melhorada do código apresentado em 2.3, menos trechos em *Assembly*. 
