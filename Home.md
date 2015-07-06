@@ -174,7 +174,9 @@ Figura 1.3
 
 <sub>Tendo em vista os resultados do testes, optamos pelo descarte de versões paralelas no trecho do algoritmo de Mandelbrot responsável pela atribuição de zeros no vetor *color*. Portanto essa implementação não será usada na versão que paralelizará as operações em *Cx* e *Cy*.
 
+<sub>Planilha para a comparação dos valores apresentados:
 
+https://docs.google.com/spreadsheets/d/18qOpyeYl8UdDmNtUCZESRdOh3djHfBJIUFSk5pyuCtA/edit#gid=84483678
 
 **1.2 Paralelização das Operações de Multiplicação de Inteiros**
 
